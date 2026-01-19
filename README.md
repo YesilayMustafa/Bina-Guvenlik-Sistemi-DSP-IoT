@@ -1,4 +1,4 @@
-# Şekil Tanıma ve IoT Destekli Akıllı Güvenlik Sistemi 🛡️
+# Şekil Tanıma ve IoT Destekli Akıllı Güvenlik Sistemi 
 
 Bu proje, gerçek zamanlı görüntü sinyalleri üzerinde **Sayısal Sinyal İşleme (DSP)** tekniklerini kullanarak nesne tanımlama yapan ve bir **IoT** birimini (ESP8266) asenkron olarak yöneten uçtan uca bir sistemdir.
 
@@ -23,15 +23,15 @@ Sistemin çalışma prensibini (Üçgen ile giriş, Kare ile alarm) aşağıdaki
 Sistem, kamera sinyallerini belirli matematiksel filtrelerden geçirerek kararlı sonuçlar üretir.
 
 ### 1. Sinyal Ön İşleme ve Filtreleme
-* [cite_start]**Grayscale Dönüşümü:** Renkli sinyal (RGB), $Y=0.299R+0.587G+0.114B$ formülüyle tek kanala indirgenerek işlem yükü %66 azaltılmıştır[cite: 26, 27].
-* [cite_start]**Alçak Geçiren Filtre (Gaussian Blur):** (7,7) boyutundaki çekirdek ile yüksek frekanslı gürültüler bastırılmış, sahte kenar tespitleri engellenmiştir[cite: 29, 30, 32].
-* [cite_start]**Kenar Tespiti (Sobel Operatörü):** Sinyaldeki ani genlik değişimleri şu formülle hesaplanan gradyan büyüklüğü ile tespit edilir[cite: 39, 41, 49]:
-[cite_start]$$G=\sqrt{G_{x}^{2}+G_{y}^{2}}$$ [cite: 50]
+* **Grayscale Dönüşümü:** Renkli sinyal (RGB), $Y=0.299R+0.587G+0.114B$ formülüyle tek kanala indirgenerek işlem yükü %66 azaltılmıştır.
+* **Alçak Geçiren Filtre (Gaussian Blur):** (7,7) boyutundaki çekirdek ile yüksek frekanslı gürültüler bastırılmış, sahte kenar tespitleri engellenmiştir.
+* **Kenar Tespiti (Sobel Operatörü):** Sinyaldeki ani genlik değişimleri şu formülle hesaplanan gradyan büyüklüğü ile tespit edilir:
+
+$$G = \sqrt{G_{x}^{2} + G_{y}^{2}}$$ 
 
 ### 2. Kararlılık ve İletişim Mekanizması
-* [cite_start]**Streak Counter:** Hatalı algılamaları (jitter) önlemek için bir şeklin ancak ardışık **10 kare** boyunca görülmesi şart koşulur[cite: 58, 209].
-* [cite_start]**Asenkron Threading:** IoT istekleri (HTTP POST) arka planda gönderilir; bu sayede FPS düşüşü yaşanmaz[cite: 201].
-
+* **Streak Counter:** Hatalı algılamaları (jitter) önlemek için bir şeklin ancak ardışık **10 kare** boyunca görülmesi şart koşulur.
+* **Asenkron Threading:** IoT istekleri (HTTP POST) arka planda gönderilir; bu sayede FPS düşüşü yaşanmaz.
 ---
 
 ##  Proje Yapısı
